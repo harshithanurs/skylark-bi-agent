@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skylark BI — Founder Briefing</title>
+<style>
+  :root{
+    --sky-navy:#0B1220;
+    --sky-navy-2:#101B30;
+    --sky-panel:#141F38;
+    --sky-line:#233152;
+    --sky-amber:#E8A33D;
+    --sky-amber-dim:#8A6526;
+    --sky-text:#EAEFF9;
+    --sky-text-dim:#8C99B5;
+    --sky-green:#5FBF8B;
+    --sky-red:#D9695F;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #16223f 0%, transparent 60%),
+      var(--sky-navy);
+    color:var(--sky-text);
+    font-family:var(--sans);
+  }
+  .grid-overlay{
+    position:fixed; inset:0; pointer-events:none; opacity:.035;
+    background-image:
+      linear-gradient(var(--sky-text) 1px, transparent 1px),
+      linear-gradient(90deg, var(--sky-text) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px; border-bottom:1px solid var(--sky-line);
+    background:rgba(11,18,32,.7); backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:10;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{
+    width:34px; height:34px; border:1px solid var(--sky-amber-dim);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--sky-amber); font-family:var(--mono); font-size:13px;
+    transform:rotate(45deg);
+  }
+  .brand-mark span{transform:rotate(-45deg);}
+  .brand-text .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--sky-text-dim); text-transform:uppercase;}
+  .brand-text h1{font-family:var(--serif); font-weight:600; font-size:20px; margin:2px 0 0;}
+  #status{font-family:var(--mono); font-size:11px; color:var(--sky-text-dim); display:flex; align-items:center; gap:8px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--sky-text-dim);}
+  .dot.ok{background:var(--sky-green); box-shadow:0 0 8px var(--sky-green);}
+  .dot.err{background:var(--sky-red); box-shadow:0 0 8px var(--sky-red);}
+
+  main{max-width:900px; margin:0 auto; padding:28px 24px 140px;}
+  .intro{margin:18px 0 28px; padding:20px 22px; border:1px solid var(--sky-line); background:var(--sky-panel);}
+  .intro h2{font-family:var(--serif); font-weight:600; font-size:18px; margin:0 0 8px;}
+  .intro p{color:var(--sky-text-dim); font-size:14px; line-height:1.6; margin:0 0 12px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:12px; padding:7px 12px;
+    border:1px solid var(--sky-line); color:var(--sky-text-dim);
+    cursor:pointer; transition:.15s; background:transparent;
+  }
+  .chip:hover{border-color:var(--sky-amber-dim); color:var(--sky-amber);}
+
+  #thread{display:flex; flex-direction:column; gap:16px;}
+  .msg{display:flex; gap:12px; max-width:100%;}
+  .msg .who{
+    font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--sky-text-dim); width:64px; flex-shrink:0; padding-top:4px; text-align:right;
+  }
+  .msg.user .who{color:var(--sky-amber);}
+  .bubble{flex:1; line-height:1.65; font-size:14.5px; white-space:pre-wrap;}
+  .msg.user .bubble{color:var(--sky-text);}
+  .msg.agent .bubble{color:var(--sky-text);}
+  .toolrow{
+    font-family:var(--mono); font-size:11px; color:var(--sky-text-dim);
+    margin-top:6px; padding-left:2px; border-left:2px solid var(--sky-line); padding-left:10px;
+  }
+  .toolrow summary{cursor:pointer; color:var(--sky-text-dim);}
+  .toolrow summary:hover{color:var(--sky-amber);}
+  .toolrow pre{white-space:pre-wrap; font-size:11px; color:var(--sky-text-dim); margin:6px 0 0;}
+  .thinking{display:flex; gap:6px; padding:4px 0;}
+  .thinking span{width:6px; height:6px; background:var(--sky-amber-dim); animation:pulse 1.2s infinite ease-in-out;}
+  .thinking span:nth-child(2){animation-delay:.2s;} .thinking span:nth-child(3){animation-delay:.4s;}
+  @keyframes pulse{0%,100%{opacity:.25;} 50%{opacity:1;}}
+
+  footer{
+    position:fixed; bottom:0; left:0; right:0;
+    background:linear-gradient(0deg, var(--sky-navy) 60%, transparent);
+    padding:24px 24px 22px;
+  }
+  .composer{
+    max-width:900px; margin:0 auto; display:flex; gap:10px;
+    border:1px solid var(--sky-line); background:var(--sky-panel);
+    padding:6px 6px 6px 16px;
+  }
+  .composer input{
+    flex:1; background:transparent; border:none; outline:none;
+    color:var(--sky-text); font-family:var(--sans); font-size:14.5px; padding:12px 0;
+  }
+  .composer input::placeholder{color:var(--sky-text-dim);}
+  .composer button{
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--sky-amber); color:#1a1204; border:none; padding:0 20px;
+    cursor:pointer; transition:.15s;
+  }
+  .composer button:hover{background:#f0b555;}
+  .composer button:disabled{background:var(--sky-line); color:var(--sky-text-dim); cursor:default;}
+  .hint{max-width:900px; margin:8px auto 0; font-family:var(--mono); font-size:10.5px; color:var(--sky-text-dim);}
+</style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+<header>
+  <div class="brand">
+    <div class="brand-mark"><span>SK</span></div>
+    <div class="brand-text">
+      <div class="eyebrow">Skylark Drones</div>
+      <h1>BI Agent — Founder Briefing</h1>
+    </div>
+  </div>
+  <div id="status"><span class="dot"></span><span id="status-text">checking monday.com…</span></div>
+</header>
+
+<main>
+  <div class="intro">
+    <h2>Ask anything about pipeline or operations</h2>
+    <p>This agent reads live from your monday.com Work Orders and Deals boards — nothing here is pre-loaded or hardcoded. Try a question, or generate a leadership brief.</p>
+    <div class="chips">
+      <button class="chip" data-q="How's our pipeline looking for the energy sector this quarter?">Energy sector pipeline this quarter</button>
+      <button class="chip" data-q="Which sectors have the most open deal value right now?">Top sectors by open deal value</button>
+      <button class="chip" data-q="What's the status of our active work orders — any that look stuck or overdue?">Work orders that look stuck</button>
+      <button class="chip" data-q="Prepare a leadership update covering pipeline and operations.">Prepare a leadership update</button>
+    </div>
+  </div>
+
+  <div id="thread"></div>
+</main>
+
+<footer>
+  <div class="composer">
+    <input id="input" type="text" placeholder="Ask a business question…" autocomplete="off" />
+    <button id="send">Ask</button>
+  </div>
+  <div class="hint">Read-only against monday.com · Session resets on page reload</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "skylark-bi-agent",
+  "version": "1.0.0",
+  "description": "Conversational BI agent over monday.com Work Orders + Deals boards",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@google/genai": "^2.16.0",
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.7.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "lodash": "^4.17.21"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

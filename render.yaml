@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: skylark-bi-agent
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-6
+      - key: MONDAY_API_TOKEN
+        sync: false
+      - key: MONDAY_WORK_ORDERS_BOARD
+        value: Work Order
+      - key: MONDAY_DEALS_BOARD
+        value: Deal
